@@ -1,4 +1,3 @@
-
 # Smart Desk Drowsiness Detection System
 
 ## Overview
@@ -65,9 +64,13 @@ sensor-based interaction to provide real-time alerts.
 
 ## Development Progress
 
+## Development Progress
+
 - [x] Repository setup
-- [ ] Real-time eye detection
-- [ ] Drowsiness detection
+- [x] Real-time eye detection
+- [x] Drowsiness detection
+- [x] MacBook camera testing
+- [ ] Advanced drowsiness detection
 - [ ] Arducam integration
 - [ ] DHT11 sensor integration
 - [ ] Touch sensor integration
