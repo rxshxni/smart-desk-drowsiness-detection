@@ -1,5 +1,6 @@
 gpiozero
 RPi.GPIO
+adafruit-blinka
 adafruit-circuitpython-dht
 spidev
 smbus2

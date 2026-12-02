@@ -41,17 +41,27 @@ SENSOR_READ_INTERVAL = 2.5
 
 # =====================================
 # HARDWARE CONFIGURATION
-# Pending final schematic verification
+# BCM GPIO numbering
 # =====================================
 
-DHT_PIN = None
-TOUCH_PIN = None
-LED_PIN = None
+DHT_PIN = 4
+TOUCH_PIN = 17
+LED_PIN = 18
 
-ADC_SPI_BUS = None
-ADC_SPI_DEVICE = None
+# ADC0831
+ADC_SPI_BUS = 0
+ADC_SPI_DEVICE = 1
+ADC_SPI_SPEED = 100000
 
 LIGHT_BRIGHTER_IS_HIGHER = True
+
+# Arducam Mini 2MP Plus
+ARDUCAM_SPI_BUS = 0
+ARDUCAM_SPI_DEVICE = 0
+ARDUCAM_SPI_SPEED = 4000000
+
+ARDUCAM_I2C_BUS = 1
+ARDUCAM_I2C_ADDRESS = 0x30
 
 
 # =====================================
