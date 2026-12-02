@@ -3,19 +3,44 @@ import cv2
 from vision.camera import Camera
 from vision.drowsiness_detection import DrowsinessDetector
 
+from environment.environment_monitor import EnvironmentMonitor
+from environment.dashboard import EnvironmentDashboard
+
+from config import (
+    SIMULATED_TEMP_F,
+    SIMULATED_HUMIDITY,
+    SIMULATED_LIGHT
+)
+
 
 def main():
 
-    camera = Camera()
+    camera = None
     detector = None
 
+    monitor = EnvironmentMonitor()
+    dashboard = EnvironmentDashboard()
+
+    temperature_f = SIMULATED_TEMP_F
+    humidity = SIMULATED_HUMIDITY
+    light = SIMULATED_LIGHT
+
     try:
+
+        camera = Camera()
         detector = DrowsinessDetector()
 
         print("Smart Desk System Started")
-        print("Press Q to exit")
+        print("Environment: Simulation Mode")
+        print("W: Increase simulated temperature")
+        print("S: Decrease simulated temperature")
+        print("Q: Exit")
 
         while True:
+
+            # =========================
+            # DROWSINESS DETECTION
+            # =========================
 
             frame = camera.read_frame()
 
@@ -32,7 +57,6 @@ def main():
             duration = result["closed_duration"]
             blinks = result["blink_count"]
 
-            # Display current status
             cv2.putText(
                 frame,
                 status,
@@ -43,7 +67,6 @@ def main():
                 2
             )
 
-            # Display EAR
             ear_text = (
                 f"EAR: {ear:.2f}"
                 if ear is not None
@@ -60,7 +83,6 @@ def main():
                 2
             )
 
-            # Display eye closure duration
             cv2.putText(
                 frame,
                 f"Eyes closed: {duration:.2f}s",
@@ -71,7 +93,6 @@ def main():
                 2
             )
 
-            # Display blink count
             cv2.putText(
                 frame,
                 f"Blinks: {blinks}",
@@ -87,11 +108,44 @@ def main():
                 frame
             )
 
-            if cv2.waitKey(1) & 0xFF == ord("q"):
+            # =========================
+            # ENVIRONMENT MONITORING
+            # =========================
+
+            temperature_c = (
+                temperature_f - 32
+            ) * 5 / 9
+
+            environment_data = monitor.evaluate(
+                temperature_c,
+                humidity,
+                light
+            )
+
+            dashboard.show(
+                environment_data,
+                simulated=True
+            )
+
+            # =========================
+            # KEYBOARD CONTROLS
+            # =========================
+
+            key = cv2.waitKey(1) & 0xFF
+
+            if key == ord("q"):
                 break
 
+            elif key == ord("w"):
+                temperature_f += 1
+
+            elif key == ord("s"):
+                temperature_f -= 1
+
     finally:
-        camera.release()
+
+        if camera is not None:
+            camera.release()
 
         if detector is not None:
             detector.release()
@@ -103,3 +157,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
