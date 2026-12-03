@@ -8,9 +8,11 @@ def main():
 
     led = LEDAlert(LED_PIN)
 
-    print("Red LED Alert Test")
-    print(f"Using BCM GPIO {LED_PIN}")
-    print("Press Ctrl+C to exit.")
+    print("================================")
+    print("Red LED Hardware Test")
+    print(f"BCM GPIO: {LED_PIN}")
+    print("LED should turn ON and OFF five times.")
+    print("================================")
 
     try:
 
@@ -24,10 +26,10 @@ def main():
             led.off()
             time.sleep(1)
 
-        print("LED test sequence completed")
+        print("LED test sequence completed.")
 
     except KeyboardInterrupt:
-        print("LED test stopped")
+        print("\nLED test interrupted.")
 
     finally:
         led.release()
@@ -35,3 +37,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

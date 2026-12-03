@@ -8,12 +8,15 @@ def main():
 
     sensor = TouchSensor(TOUCH_PIN)
 
+    print("================================")
     print("TTP223B Touch Sensor Test")
-    print(f"Using BCM GPIO {TOUCH_PIN}")
-    print("Touch the sensor to toggle monitoring.")
+    print(f"BCM GPIO: {TOUCH_PIN}")
+    print("Touch once to activate monitoring.")
+    print("Touch again to deactivate monitoring.")
     print("Press Ctrl+C to exit.")
+    print("================================")
 
-    previous_state = False
+    previous_state = sensor.active
 
     try:
 
@@ -30,10 +33,10 @@ def main():
 
                 previous_state = active
 
-            time.sleep(0.05)
+            time.sleep(0.02)
 
     except KeyboardInterrupt:
-        print("Touch sensor test stopped")
+        print("\nTouch sensor test stopped.")
 
     finally:
         sensor.release()
