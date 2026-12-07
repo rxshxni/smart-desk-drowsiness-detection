@@ -1,0 +1,7 @@
+# use python 3.11 or 3.12 in a venv.
+mediapipe
+numpy
+opencv-contrib-python
+pandas
+scikit-learn
+matplotlib

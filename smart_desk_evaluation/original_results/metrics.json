@@ -1,0 +1,56 @@
+{
+  "tn": 66741,
+  "fp": 537,
+  "fn": 789,
+  "tp": 931,
+  "accuracy": 0.9807820516536712,
+  "precision": 0.6341961852861036,
+  "recall": 0.5412790697674419,
+  "specificity": 0.9920181931686436,
+  "false_positive_rate": 0.007981806831356462,
+  "f1": 0.5840652446675031,
+  "detector": "Original user-supplied detector.py",
+  "threshold": 0.2,
+  "binary_annotated_frames": 68998,
+  "binary_detected_frames": 68998,
+  "face_detection_rate": 1.0,
+  "end_to_end_accuracy": 0.9807820516536712,
+  "balanced_accuracy": 0.7666486314680427,
+  "macro_f1": 0.787114516583351,
+  "classification_report": {
+    "open": {
+      "precision": 0.988316303864949,
+      "recall": 0.9920181931686436,
+      "f1-score": 0.9901637884991988,
+      "support": 67278.0
+    },
+    "closed": {
+      "precision": 0.6341961852861036,
+      "recall": 0.5412790697674419,
+      "f1-score": 0.5840652446675031,
+      "support": 1720.0
+    },
+    "accuracy": 0.9807820516536712,
+    "macro avg": {
+      "precision": 0.8112562445755263,
+      "recall": 0.7666486314680427,
+      "f1-score": 0.787114516583351,
+      "support": 68998.0
+    },
+    "weighted avg": {
+      "precision": 0.979488705906231,
+      "recall": 0.9807820516536712,
+      "f1-score": 0.9800404589042756,
+      "support": 68998.0
+    }
+  },
+  "roc_auc": 0.9837351890144123,
+  "average_precision": 0.6212705633438573,
+  "partial_frame_observations": {
+    "total": 1870,
+    "detected": 1870,
+    "predicted_closed": 139,
+    "predicted_open": 1731,
+    "no_face": 0
+  }
+}

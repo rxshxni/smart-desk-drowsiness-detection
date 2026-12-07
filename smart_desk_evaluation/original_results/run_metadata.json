@@ -1,0 +1,55 @@
+{
+  "evaluator_version": 2,
+  "settings": {
+    "EAR_THRESHOLD": 0.2,
+    "WARNING_TIME": 1.0,
+    "ALERT_TIME": 2.0,
+    "LEFT_EYE": [
+      33,
+      160,
+      158,
+      133,
+      153,
+      144
+    ],
+    "RIGHT_EYE": [
+      362,
+      385,
+      387,
+      263,
+      373,
+      380
+    ],
+    "DETECTION_CONFIDENCE": 0.5,
+    "TRACKING_CONFIDENCE": 0.5
+  },
+  "config_source": "/Users/adsubusahas/Downloads/smart_desk_evaluation/config.py",
+  "config_sha256": "7e8f9b954d7531a653b6142784b261b8215db9c3c856582754cbca31124db231",
+  "detector_sha256": "22d5581b900c79feb6c9eae270c44e0ce19470a4b366711e9d964de35a9bc765",
+  "stride": 1,
+  "videos": [
+    "1",
+    "10",
+    "11",
+    "2",
+    "3",
+    "4",
+    "8",
+    "9"
+  ],
+  "dataset_url": "https://www.blinkingmatters.com/files/upload/research/eyeblink8.zip",
+  "prediction_source": "Original returned status mapped to open/closed/no_face",
+  "clock": "Detector module-local time.monotonic supplied with dataset frame timestamp",
+  "temporal_interpretation": "All frames",
+  "fitting": "None; all configuration constants fixed before evaluation",
+  "partial_definition": "Annotated blink, neither eye fully closed; observation table only",
+  "versions": {
+    "mediapipe": "0.10.21",
+    "numpy": "1.26.4",
+    "opencv-contrib-python": "4.11.0.86",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "dataset_sha256": "856cb82f3437f3c0d94633027cb74cf74186920ca5926aeebb630d715eba9295"
+}
