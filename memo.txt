@@ -1,0 +1,195 @@
+SMART DESK DROWSINESS DETECTION SYSTEM
+Rutgers University
+Embedded Systems on Mobile Device AI
+Fall 2026 | Team 9
+
+TEAM MEMBERS
+Thomas Trieu
+Advaith Subramanian Sahasranamam
+Roshani Patel
+Sanjana Ashok
+
+1. PROJECT OVERVIEW
+
+The Smart Desk Drowsiness Detection System is a Raspberry Pi-based system designed to detect signs of drowsiness while studying. It combines computer vision, environmental monitoring, touch sensor activation, and LED alerts.
+
+The system uses MediaPipe facial landmarks and the Eye Aspect Ratio (EAR) algorithm to identify prolonged eye closure. It also incorporates temperature, humidity, and light monitoring to provide environmental feedback.
+
+2. CODE STRUCTURE
+
+MAIN FILES
+
+main.py
+- Main entry point of the project.
+- Integrates camera processing, drowsiness detection, environmental monitoring, and hardware controls.
+- Supports hardware and simulation modes.
+
+config.py
+- Stores system configuration settings.
+- Defines GPIO pins, EAR threshold, warning and alert durations, environmental thresholds, and communication settings.
+
+VISION/
+
+camera.py
+- Handles standard camera access and video frame capture.
+
+arducam_camera.py
+- Implements communication with the Arducam OV2640 camera and JPEG image capture.
+
+drowsiness_detection.py
+- Uses facial landmarks and Eye Aspect Ratio to identify prolonged eye closure and determine drowsiness status.
+
+ov2640_regs.h
+- Contains camera register configuration information for the OV2640.
+
+SENSORS/
+
+temperature_sensor.py
+- Provides the interface for reading temperature and humidity from the DHT22 sensor.
+
+light_sensor.py
+- Communicates with the ADC0831 analog-to-digital converter.
+- Converts photoresistor readings into relative brightness percentages.
+
+touch_sensor.py
+- Detects user interaction with the capacitive touch sensor.
+- Toggles camera monitoring when a new touch is detected.
+
+ACTUATORS/
+
+led_alert.py
+- Controls the red LED used to alert the user when prolonged eye closure is detected.
+
+ENVIRONMENT/
+
+environment_monitor.py
+- Evaluates temperature, humidity, and light readings against configured thresholds.
+- Generates environmental recommendations.
+
+dashboard.py
+- Displays environmental readings and recommendations.
+
+HARDWARE/
+
+controller.py
+- Integrates the physical sensors and LED.
+- Manages environmental readings, touch activation, and hardware resources.
+
+simulation.py
+- Provides simulated sensor readings and keyboard-based controls.
+- Allows software testing without physical Raspberry Pi hardware.
+
+SCRIPTS/
+
+setup_pi.sh
+- Installs dependencies and configures Raspberry Pi communication interfaces.
+
+check_pi.py
+- Performs Raspberry Pi setup and hardware readiness checks.
+
+run_tests.sh
+- Executes automated software tests and syntax checks.
+
+TESTS/
+
+test_adc0831.py: Tests ADC conversion and brightness calculations.
+
+test_arducam.py: Provides Arducam camera testing.
+
+test_camera.py: Provides standard camera testing.
+
+test_dht22.py: Provides temperature and humidity sensor testing.
+
+test_environment.py: Tests environmental monitoring rules.
+
+test_led.py: Provides LED functionality testing.
+
+test_light.py: Provides light sensor testing.
+
+test_simulation.py: Tests simulated system behavior.
+
+test_touch.py: Provides touch sensor functionality testing.
+
+DOCUMENTATION AND HARDWARE DESIGN
+
+README.md
+- Provides the project overview, setup information, and usage instructions.
+
+docs/hardware_setup.md
+- Contains hardware setup documentation.
+
+smart_desk.fzz
+- Fritzing hardware design file.
+
+smart_desk_bb.png
+- Breadboard wiring diagram.
+
+smart_desk_schem.png
+- Circuit schematic.
+
+DEPENDENCIES
+
+requirements.txt
+- Contains general Python software dependencies.
+
+requirements-pi.txt
+- Contains Raspberry Pi-specific hardware dependencies.
+
+3. DROWSINESS DETECTION ALGORITHM
+
+MediaPipe identifies facial landmarks around the eyes. The Eye Aspect Ratio measures the relationship between the vertical and horizontal distances of these landmarks.
+
+EAR threshold: 0.20
+Warning duration: 1 second
+Alert duration: 2 seconds
+
+Prolonged eye closure triggers a visual warning through the red LED. Time-based detection helps distinguish normal blinking from extended eye closure.
+
+4. SIMULATION MODE
+
+The simulation mode allows testing without physical sensors while using a standard computer camera for drowsiness detection.
+
+Run using:
+
+python main.py --mode simulation
+
+Keyboard controls:
+
+T: Toggle camera monitoring
+W: Increase temperature
+S: Decrease temperature
+H: Increase humidity
+J: Decrease humidity
+L: Increase brightness
+K: Decrease brightness
+Q: Exit the system
+
+5. SOFTWARE TESTING
+
+Automated tests can be executed using:
+
+bash scripts/run_tests.sh
+
+All 29 automated software tests passed during development:
+
+- Environmental monitoring: 7 tests
+- ADC0831 conversion: 8 tests
+- System simulation: 14 tests
+
+These tests validate the tested software logic independently of physical hardware performance.
+
+6. SOFTWARE AND TECHNOLOGIES
+
+- Python
+- OpenCV
+- MediaPipe
+- NumPy
+- Raspberry Pi GPIO
+- SPI communication
+- I2C communication
+- Fritzing
+- Git and GitHub
+
+7. PROJECT REPOSITORY
+
+https://github.com/rxshxni/smart-desk-drowsiness-detection
