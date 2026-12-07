@@ -120,7 +120,7 @@ class ArducamCamera:
             "ov2640_regs.h"
         )
 
-        content = path.read_text()
+        content = path.read_text(encoding="latin-1")
 
         pattern = (
             rf"\b{name}\s*\[\s*\]"
@@ -174,10 +174,10 @@ class ArducamCamera:
         self.write_sensor(0x15, 0x00)
 
         self.load_register_table(
-            "OV2640_640x480_JPEG"
+            "OV2640_320x240_JPEG"
         )
 
-        self.write_register(0x03, 0x02)
+        self.write_register(0x03, 0x00)
         self.write_register(0x01, 0x00)
 
         time.sleep(1)

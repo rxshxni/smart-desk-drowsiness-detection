@@ -1,5 +1,6 @@
 gpiozero
-RPi.GPIO
+rpi-lgpio
+gpiod>=2.2.2,<3
 adafruit-blinka
 adafruit-circuitpython-dht
 spidev
